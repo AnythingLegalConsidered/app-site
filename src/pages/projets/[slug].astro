@@ -89,6 +89,9 @@ const projectSchema = {
         {project.external && (
           <p><a href={project.external.href} target="_blank" rel="noopener">{project.external.label} ↗</a></p>
         )}
+        {project.repo && (
+          <p><a href={project.repo.href} target="_blank" rel="noopener">{project.repo.label} ↗</a></p>
+        )}
         <p>Je peux détailler les choix, les incidents et les compromis en entretien. <a href="mailto:pro@puichaud.com">Me contacter</a>.</p>
       </div>
     </article>

@@ -6,7 +6,7 @@ export const projects = [
     status: 'En ligne',
     meta: 'Produit data · 2025 →',
     summary:
-      'Un produit data en ligne : ingestion de sources publiques, API FastAPI, frontend SvelteKit et déploiement continu. Je le conçois et l’exploite seul.',
+      'Un produit data en ligne : ingestion de sources publiques, API FastAPI, frontend SvelteKit et déploiement par commit. Le code est public. Je le conçois et l’exploite seul.',
     outcome:
       'Chaque adresse et chaque commune de France décrite à partir de 40 sources publiques, chaque chiffre avec sa source, sa date et ses limites.',
     tags: ['FastAPI', 'PostGIS', 'SvelteKit', 'ETL', 'GitHub Actions'],
@@ -21,7 +21,7 @@ export const projects = [
       '23 modules d’import. Chacun vérifie le volume, le schéma et la couverture avant mise en production.',
       'API FastAPI sur PostgreSQL/PostGIS, avec authentification, quotas et erreurs normalisées.',
       'Site SvelteKit et API auto-hébergés sur mon Proxmox (base de travail et site public séparés), publiés par Cloudflare Tunnel.',
-      'CI/CD GitHub Actions sur runner auto-hébergé. Les images sont versionnées et le retour arrière est testé.',
+      'Intégration continue publique : sept workflows GitHub Actions, sur des machines hébergées par GitHub. Déploiement par commit, avec un retour arrière couvert par des tests.',
     ],
     results: [
       'Site public en ligne sur toute la France, sur datacommune.fr.',
@@ -38,6 +38,7 @@ export const projects = [
       { src: '/projects/datacommune-api.png', alt: 'Documentation interactive de l’API DataCommune' },
     ],
     external: { href: 'https://datacommune.fr', label: 'Ouvrir DataCommune' },
+    repo: { href: 'https://github.com/DataCommune/datacommune', label: 'Lire le code sur GitHub' },
   },
   {
     slug: 'homelab',
