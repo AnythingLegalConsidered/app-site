@@ -4,6 +4,9 @@ const {
   description = 'Administrateur systèmes et réseaux à Nantes. Support N2, identités Microsoft, automatisation des processus de support et IA en entreprise.',
   canonicalPath = '/',
   image = '/og-image.png',
+  // Must match the real file: link previews crop by the declared size.
+  imageWidth = 1200,
+  imageHeight = 630,
   schema = null,
   robots = null,
 } = Astro.props;
@@ -49,8 +52,8 @@ import '../styles/global.css';
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content={String(imageWidth)} />
+  <meta property="og:image:height" content={String(imageHeight)} />
   <meta property="og:image:alt" content={`Aperçu — ${title}`} />
 
   <!-- Twitter -->

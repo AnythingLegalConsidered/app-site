@@ -27,6 +27,8 @@ const projectSchema = {
   description={description}
   canonicalPath={`/projets/${project.slug}/`}
   image={project.image}
+  imageWidth={project.image ? 1280 : undefined}
+  imageHeight={project.image ? 577 : undefined}
   schema={projectSchema}
 >
   <a class="skip-link" href="#main">Aller au contenu</a>
