@@ -31,7 +31,7 @@ export const projects = [
     limits: [
       'La facturation est volontairement désactivée tant que la qualité des données et l’usage terrain ne sont pas validés.',
     ],
-    image: '/projects/datacommune-homepage.png',
+    image: '/projects/datacommune-homepage.png?v=54f6aea93d',
     imageWidth: 1280,
     imageHeight: 577,
     imageAlt: 'Page d’accueil de DataCommune',
