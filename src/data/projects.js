@@ -32,6 +32,8 @@ export const projects = [
       'La facturation est volontairement désactivée tant que la qualité des données et l’usage terrain ne sont pas validés.',
     ],
     image: '/projects/datacommune-homepage.png',
+    imageWidth: 1280,
+    imageHeight: 577,
     imageAlt: 'Page d’accueil de DataCommune',
     gallery: [
       { src: '/projects/datacommune-datasets.png', alt: 'Catalogue des jeux de données DataCommune' },
@@ -140,6 +142,8 @@ export const projects = [
       'Le budget et le planning sur treize semaines viennent du scénario d’école, pas d’un déploiement client.',
     ],
     image: '/projects/hexalith-gitops.png',
+    imageWidth: 1296,
+    imageHeight: 562,
     imageAlt: 'Pipeline Terraform Hexalith réussi dans GitHub Actions',
     gallery: [
       { src: '/projects/hexalith-sso.png', alt: 'Connexion GLPI proposée par le fournisseur d’identité Authentik' },

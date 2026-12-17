@@ -81,12 +81,44 @@ function extractLocs(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
 }
 
+function validateImageMetadata(html, file, errors) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
+  function content(property) {
+    const tag = tags.find((value) => value.includes('property="' + property + '"'));
+    return tag?.match(/\bcontent="([^"]*)"/)?.[1];
+  }
+
+  const image = content('og:image');
+  const url = image && new URL(image, origin);
+  const path = url && url.origin === origin && publicPathToCandidates(url.pathname)[0];
+  const page = relative(dist, file);
+  if (!path || relative(dist, path).startsWith('..') || !existsSync(path) || !statSync(path).isFile()) {
+    errors.push(page + ': missing local og:image');
+    return;
+  }
+
+  const png = readFileSync(path);
+  if (png.length < 24 || png.toString('hex', 0, 8) !== '89504e470d0a1a0a' || png.toString('ascii', 12, 16) !== 'IHDR') {
+    errors.push(page + ': expected a PNG for og:image');
+    return;
+  }
+
+  const width = content('og:image:width');
+  const height = content('og:image:height');
+  const actualWidth = png.readUInt32BE(16);
+  const actualHeight = png.readUInt32BE(20);
+  if (Number(width) !== actualWidth || Number(height) !== actualHeight) {
+    errors.push(`${page}: og:image ${width}x${height}, PNG ${actualWidth}x${actualHeight}`);
+  }
+}
+
 function validateLinks(htmlFiles) {
   const errors = [];
   let checked = 0;
 
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
+    validateImageMetadata(html, file, errors);
     for (const reference of extractReferences(html)) {
       const resolved = resolveReference(reference, file);
       if (!resolved) continue;
